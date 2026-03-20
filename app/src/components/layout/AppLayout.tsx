@@ -2,11 +2,13 @@ import { Box, Drawer, List, Toolbar, Typography } from '@mui/material';
 import { Outlet } from 'react-router-dom';
 import LayersIcon from '@mui/icons-material/Layers';
 import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
+import PeopleIcon from '@mui/icons-material/People';
+import LockIcon from '@mui/icons-material/Lock';
 import { NavItem } from './NavItem';
 
 const DRAWER_WIDTH = 220;
 
-export function AppLayout() {
+export const AppLayout = () => {
   return (
     <Box sx={{ display: 'flex' }}>
       <Drawer
@@ -53,6 +55,8 @@ export function AppLayout() {
         <List>
           <NavItem to="/queues" label="Queues" icon={<LayersIcon />} />
           <NavItem to="/exchanges" label="Exchanges" icon={<SwapHorizIcon />} />
+          <NavItem to="/users" label="Users" icon={<PeopleIcon />} />
+          <NavItem to="/permissions" label="Permissions" icon={<LockIcon />} />
         </List>
       </Drawer>
       <Box component="main" sx={{ flexGrow: 1, p: 3, minHeight: '100vh' }}>
