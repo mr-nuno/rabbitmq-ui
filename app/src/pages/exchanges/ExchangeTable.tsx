@@ -15,8 +15,9 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import LinkIcon from '@mui/icons-material/Link';
 import { deleteExchange$ } from '@/services';
 import { ConfirmDialog } from '@/components/shared';
-import { BindingsDialog } from './BindingsDialog';
+import { BindingsDrawer } from './BindingsDrawer';
 import type { Exchange } from '@/types';
+import { toast } from 'sonner';
 
 interface ExchangeTableProps {
   exchanges: Exchange[];
@@ -33,10 +34,13 @@ export function ExchangeTable({ exchanges, onRefresh }: ExchangeTableProps) {
     }
     deleteExchange$(deleteTarget).subscribe({
       next: () => {
+        toast.success(`Exchange "${deleteTarget}" deleted successfully`);
         setDeleteTarget(null);
         onRefresh();
       },
-      error: () => {
+      error: (err: unknown) => {
+        const message = err instanceof Error ? err.message : 'Failed to delete exchange';
+        toast.error(message);
         setDeleteTarget(null);
       },
     });
@@ -98,7 +102,7 @@ export function ExchangeTable({ exchanges, onRefresh }: ExchangeTableProps) {
       />
 
       {bindingsTarget !== null && (
-        <BindingsDialog
+        <BindingsDrawer
           open={true}
           exchange={bindingsTarget}
           onClose={() => setBindingsTarget(null)}

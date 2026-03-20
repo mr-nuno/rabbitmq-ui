@@ -1,23 +1,48 @@
-import { useState } from 'react';
-import { Box, Button, Typography } from '@mui/material';
+import { useState, useMemo } from 'react';
+import { Box, Button, FormControlLabel, Switch, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import { useExchanges } from '@/hooks';
 import { LoadingOverlay, ErrorAlert } from '@/components/shared';
 import { ExchangeTable } from './ExchangeTable';
-import { CreateExchangeDialog } from './CreateExchangeDialog';
+import { CreateExchangeDrawer } from './CreateExchangeDrawer';
 
 export function ExchangesPage() {
   const { exchanges, loading, error, refresh } = useExchanges();
   const [createOpen, setCreateOpen] = useState(false);
+  const [showBuiltIn, setShowBuiltIn] = useState(false);
+
+  const filteredExchanges = useMemo(() => {
+    if (!exchanges) return [];
+    if (showBuiltIn) return exchanges;
+    return exchanges.filter((ex) => !ex.name.startsWith('amq.') && ex.name !== '');
+  }, [exchanges, showBuiltIn]);
 
   return (
     <Box>
-      <Box display="flex" alignItems="center" justifyContent="space-between" mb={3}>
-        <Typography variant="h5" fontWeight={600}>
-          Exchanges
-        </Typography>
-        <Box display="flex" gap={1}>
+      <Box display="flex" alignItems="center" justifyContent="space-between" mb={4}>
+        <Box>
+          <Typography
+            variant="h4"
+            fontWeight={800}
+            sx={{
+              mb: 0.5,
+              background: 'linear-gradient(to right, #ffffff, #a1a1aa)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+            }}
+          >
+            Exchanges
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            Manage message routing and exchanges
+          </Typography>
+        </Box>
+        <Box display="flex" gap={2} alignItems="center">
+          <FormControlLabel
+            control={<Switch checked={showBuiltIn} onChange={(e) => setShowBuiltIn(e.target.checked)} size="small" />}
+            label={<Typography variant="body2" color="text.secondary" fontWeight={500}>Show Built-in</Typography>}
+          />
           <Button startIcon={<RefreshIcon />} onClick={refresh} variant="outlined">
             Refresh
           </Button>
@@ -29,15 +54,12 @@ export function ExchangesPage() {
 
       {loading && <LoadingOverlay />}
       {error && <ErrorAlert message={error} />}
-      {!loading && !error && exchanges && <ExchangeTable exchanges={exchanges} onRefresh={refresh} />}
+      {!loading && !error && filteredExchanges && <ExchangeTable exchanges={filteredExchanges} onRefresh={refresh} />}
 
-      <CreateExchangeDialog
+      <CreateExchangeDrawer
         open={createOpen}
         onClose={() => setCreateOpen(false)}
-        onCreated={() => {
-          setCreateOpen(false);
-          refresh();
-        }}
+        onCreated={() => refresh()}
       />
     </Box>
   );

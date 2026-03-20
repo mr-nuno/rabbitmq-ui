@@ -14,6 +14,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { deleteQueue$ } from '@/services';
 import { ConfirmDialog, StatusChip } from '@/components/shared';
 import type { Queue } from '@/types';
+import { toast } from 'sonner';
 
 interface QueueTableProps {
   queues: Queue[];
@@ -29,10 +30,13 @@ export function QueueTable({ queues, onRefresh }: QueueTableProps) {
     }
     deleteQueue$(deleteTarget).subscribe({
       next: () => {
+        toast.success(`Queue "${deleteTarget}" deleted successfully`);
         setDeleteTarget(null);
         onRefresh();
       },
-      error: () => {
+      error: (err: unknown) => {
+        const message = err instanceof Error ? err.message : 'Failed to delete queue';
+        toast.error(message);
         setDeleteTarget(null);
       },
     });
