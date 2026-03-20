@@ -11,7 +11,7 @@ interface UseExchangesResult {
   refresh: () => void;
 }
 
-export function useExchanges(): UseExchangesResult {
+export const useExchanges = (): UseExchangesResult => {
   const refresh$ = useMemo(() => new BehaviorSubject<void>(undefined), []);
 
   const exchanges$ = useMemo(

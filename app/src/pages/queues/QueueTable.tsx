@@ -21,10 +21,10 @@ interface QueueTableProps {
   onRefresh: () => void;
 }
 
-export function QueueTable({ queues, onRefresh }: QueueTableProps) {
+export const QueueTable = ({ queues, onRefresh }: QueueTableProps) => {
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
 
-  function handleConfirmDelete() {
+  const handleConfirmDelete = () => {
     if (!deleteTarget) {
       return;
     }

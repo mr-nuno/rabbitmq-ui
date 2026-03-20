@@ -4,14 +4,11 @@ import { get$, put$, delete$ } from './http';
 
 const vhost = encodeURIComponent('/');
 
-export function getExchanges$(): Observable<Exchange[]> {
-  return get$<Exchange[]>('/api/exchanges');
-}
+export const getExchanges$ = (): Observable<Exchange[]> =>
+  get$<Exchange[]>('/api/exchanges');
 
-export function createExchange$(name: string, body: CreateExchangeRequest): Observable<void> {
-  return put$<void>(`/api/exchanges/${vhost}/${encodeURIComponent(name)}`, body);
-}
+export const createExchange$ = (name: string, body: CreateExchangeRequest): Observable<void> =>
+  put$<void>(`/api/exchanges/${vhost}/${encodeURIComponent(name)}`, body);
 
-export function deleteExchange$(name: string): Observable<void> {
-  return delete$<void>(`/api/exchanges/${vhost}/${encodeURIComponent(name)}`);
-}
+export const deleteExchange$ = (name: string): Observable<void> =>
+  delete$<void>(`/api/exchanges/${vhost}/${encodeURIComponent(name)}`);

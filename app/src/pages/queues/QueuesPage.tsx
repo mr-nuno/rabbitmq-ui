@@ -7,7 +7,7 @@ import { LoadingOverlay, ErrorAlert } from '@/components/shared';
 import { QueueTable } from './QueueTable';
 import { CreateQueueDrawer } from './CreateQueueDrawer';
 
-export function QueuesPage() {
+export const QueuesPage = () => {
   const { queues, loading, error, refresh } = useQueues();
   const [createOpen, setCreateOpen] = useState(false);
   const [showBuiltIn, setShowBuiltIn] = useState(false);

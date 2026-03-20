@@ -11,7 +11,7 @@ interface UseBindingsResult {
   refresh: () => void;
 }
 
-export function useBindings(exchange: string): UseBindingsResult {
+export const useBindings = (exchange: string): UseBindingsResult => {
   const refresh$ = useMemo(() => new BehaviorSubject<void>(undefined), []);
 
   const bindings$ = useMemo(

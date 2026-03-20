@@ -27,14 +27,14 @@ interface BindingsDialogProps {
   onClose: () => void;
 }
 
-export function BindingsDialog({ open, exchange, onClose }: BindingsDialogProps) {
+export const BindingsDialog = ({ open, exchange, onClose }: BindingsDialogProps) => {
   const { bindings, loading, error, refresh } = useBindings(exchange);
   const { queues } = useQueues();
   const [queue, setQueue] = useState('');
   const [routingKey, setRoutingKey] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  function handleCreate() {
+  const handleCreate = () => {
     if (!queue.trim()) {
       return;
     }

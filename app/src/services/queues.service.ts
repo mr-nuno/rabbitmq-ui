@@ -4,14 +4,11 @@ import { get$, put$, delete$ } from './http';
 
 const vhost = encodeURIComponent('/');
 
-export function getQueues$(): Observable<Queue[]> {
-  return get$<Queue[]>('/api/queues');
-}
+export const getQueues$ = (): Observable<Queue[]> =>
+  get$<Queue[]>('/api/queues');
 
-export function createQueue$(name: string, body: CreateQueueRequest): Observable<void> {
-  return put$<void>(`/api/queues/${vhost}/${encodeURIComponent(name)}`, body);
-}
+export const createQueue$ = (name: string, body: CreateQueueRequest): Observable<void> =>
+  put$<void>(`/api/queues/${vhost}/${encodeURIComponent(name)}`, body);
 
-export function deleteQueue$(name: string): Observable<void> {
-  return delete$<void>(`/api/queues/${vhost}/${encodeURIComponent(name)}`);
-}
+export const deleteQueue$ = (name: string): Observable<void> =>
+  delete$<void>(`/api/queues/${vhost}/${encodeURIComponent(name)}`);

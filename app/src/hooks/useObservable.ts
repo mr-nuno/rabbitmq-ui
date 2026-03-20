@@ -11,7 +11,7 @@ export interface ObservableState<T> {
 
 const LOADING: ObservableState<never> = { data: null, loading: true, error: null };
 
-export function useObservable<T>(source$: Observable<T>): ObservableState<T> {
+export const useObservable = <T>(source$: Observable<T>): ObservableState<T> => {
   const [state, setState] = useState<ObservableState<T>>(LOADING);
 
   const wrapped$ = useMemo(

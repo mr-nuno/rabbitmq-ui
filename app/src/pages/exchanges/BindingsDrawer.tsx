@@ -27,14 +27,14 @@ interface BindingsDrawerProps {
   onClose: () => void;
 }
 
-export function BindingsDrawer({ open, exchange, onClose }: BindingsDrawerProps) {
+export const BindingsDrawer = ({ open, exchange, onClose }: BindingsDrawerProps) => {
   const { bindings, loading, error, refresh } = useBindings(exchange);
   const { queues } = useQueues();
   const [queue, setQueue] = useState('');
   const [routingKey, setRoutingKey] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  function handleCreate() {
+  const handleCreate = () => {
     if (!queue.trim()) {
       return;
     }

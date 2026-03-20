@@ -7,7 +7,7 @@ import { LoadingOverlay, ErrorAlert } from '@/components/shared';
 import { ExchangeTable } from './ExchangeTable';
 import { CreateExchangeDrawer } from './CreateExchangeDrawer';
 
-export function ExchangesPage() {
+export const ExchangesPage = () => {
   const { exchanges, loading, error, refresh } = useExchanges();
   const [createOpen, setCreateOpen] = useState(false);
   const [showBuiltIn, setShowBuiltIn] = useState(false);

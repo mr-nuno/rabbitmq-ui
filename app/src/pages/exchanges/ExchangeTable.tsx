@@ -24,11 +24,11 @@ interface ExchangeTableProps {
   onRefresh: () => void;
 }
 
-export function ExchangeTable({ exchanges, onRefresh }: ExchangeTableProps) {
+export const ExchangeTable = ({ exchanges, onRefresh }: ExchangeTableProps) => {
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
   const [bindingsTarget, setBindingsTarget] = useState<string | null>(null);
 
-  function handleConfirmDelete() {
+  const handleConfirmDelete = () => {
     if (!deleteTarget) {
       return;
     }

@@ -23,7 +23,7 @@ interface CreateExchangeDrawerProps {
   onCreated: () => void;
 }
 
-export function CreateExchangeDrawer({ open, onClose, onCreated }: CreateExchangeDrawerProps) {
+export const CreateExchangeDrawer = ({ open, onClose, onCreated }: CreateExchangeDrawerProps) => {
   const [name, setName] = useState('');
   const [type, setType] = useState('direct');
   const [durable, setDurable] = useState(true);
@@ -32,7 +32,7 @@ export function CreateExchangeDrawer({ open, onClose, onCreated }: CreateExchang
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  function handleClose() {
+  const handleClose = () => {
     setName('');
     setType('direct');
     setDurable(true);
@@ -42,7 +42,7 @@ export function CreateExchangeDrawer({ open, onClose, onCreated }: CreateExchang
     onClose();
   }
 
-  function handleSubmit() {
+  const handleSubmit = () => {
     if (!name.trim()) return;
     setSubmitting(true);
     setError(null);

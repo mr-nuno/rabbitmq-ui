@@ -11,7 +11,7 @@ interface UseQueuesResult {
   refresh: () => void;
 }
 
-export function useQueues(): UseQueuesResult {
+export const useQueues = (): UseQueuesResult => {
   const refresh$ = useMemo(() => new BehaviorSubject<void>(undefined), []);
 
   const queues$ = useMemo(
