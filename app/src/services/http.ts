@@ -11,24 +11,20 @@ const headers = {
   'Content-Type': 'application/json',
 };
 
-export function get$<T>(path: string): Observable<T> {
-  return ajax.getJSON<T>(path, headers);
-}
+export const get$ = <T>(path: string): Observable<T> =>
+  ajax.getJSON<T>(path, headers);
 
-export function put$<T>(path: string, body: unknown): Observable<T> {
-  return ajax<T>({ url: path, method: 'PUT', headers, body: JSON.stringify(body) }).pipe(
+export const put$ = <T>(path: string, body: unknown): Observable<T> =>
+  ajax<T>({ url: path, method: 'PUT', headers, body: JSON.stringify(body) }).pipe(
     map((r) => r.response),
   );
-}
 
-export function delete$<T>(path: string): Observable<T> {
-  return ajax<T>({ url: path, method: 'DELETE', headers }).pipe(
+export const delete$ = <T>(path: string): Observable<T> =>
+  ajax<T>({ url: path, method: 'DELETE', headers }).pipe(
     map((r) => r.response),
   );
-}
 
-export function post$<T>(path: string, body: unknown): Observable<T> {
-  return ajax<T>({ url: path, method: 'POST', headers, body: JSON.stringify(body) }).pipe(
+export const post$ = <T>(path: string, body: unknown): Observable<T> =>
+  ajax<T>({ url: path, method: 'POST', headers, body: JSON.stringify(body) }).pipe(
     map((r) => r.response),
   );
-}

@@ -8,7 +8,7 @@ interface NavItemProps {
   icon: ReactNode;
 }
 
-export function NavItem({ to, label, icon }: NavItemProps) {
+export const NavItem = ({ to, label, icon }: NavItemProps) => {
   return (
     <NavLink to={to} style={{ textDecoration: 'none', color: 'inherit' }}>
       {({ isActive }) => (

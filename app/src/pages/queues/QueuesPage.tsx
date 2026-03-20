@@ -2,12 +2,12 @@ import { useState, useMemo } from 'react';
 import { Box, Button, FormControlLabel, Switch, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import RefreshIcon from '@mui/icons-material/Refresh';
-import { useQueues } from '@/hooks';
-import { LoadingOverlay, ErrorAlert } from '@/components/shared';
+import { useQueues } from '@hooks';
+import { LoadingOverlay, ErrorAlert } from '@components/shared';
 import { QueueTable } from './QueueTable';
 import { CreateQueueDrawer } from './CreateQueueDrawer';
 
-export function QueuesPage() {
+export const QueuesPage = () => {
   const { queues, loading, error, refresh } = useQueues();
   const [createOpen, setCreateOpen] = useState(false);
   const [showBuiltIn, setShowBuiltIn] = useState(false);
@@ -25,12 +25,14 @@ export function QueuesPage() {
           <Typography
             variant="h4"
             fontWeight={800}
-            sx={{
+            sx={(theme) => ({
               mb: 0.5,
-              background: 'linear-gradient(to right, #ffffff, #a1a1aa)',
+              background: theme.palette.mode === 'dark'
+                ? 'linear-gradient(to right, #ffffff, #a1a1aa)'
+                : 'linear-gradient(to right, #111827, #6B7280)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
-            }}
+            })}
           >
             Queues
           </Typography>

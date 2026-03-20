@@ -1,17 +1,19 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ThemeProvider, CssBaseline } from '@mui/material';
+import { CssBaseline } from '@mui/material';
 import { RouterProvider } from 'react-router-dom';
 import { Toaster } from 'sonner';
-import { theme } from '@/theme';
-import { router } from '@/router';
+import { AppThemeProvider, ThemeContext } from '@theme';
+import { router } from '@router';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ThemeProvider theme={theme}>
+    <AppThemeProvider>
       <CssBaseline />
-      <Toaster position="top-right" theme="dark" richColors />
+      <ThemeContext.Consumer>
+        {({ mode }) => <Toaster position="top-right" theme={mode} richColors />}
+      </ThemeContext.Consumer>
       <RouterProvider router={router} />
-    </ThemeProvider>
+    </AppThemeProvider>
   </StrictMode>,
 );

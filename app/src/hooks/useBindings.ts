@@ -1,8 +1,8 @@
 import { useMemo, useCallback } from 'react';
 import { BehaviorSubject, switchMap } from 'rxjs';
-import { getBindingsForExchange$ } from '@/services';
+import { getBindingsForExchange$ } from '@services';
 import { useObservable } from './useObservable';
-import type { Binding } from '@/types';
+import type { Binding } from '@types';
 
 interface UseBindingsResult {
   bindings: Binding[] | null;
@@ -11,7 +11,7 @@ interface UseBindingsResult {
   refresh: () => void;
 }
 
-export function useBindings(exchange: string): UseBindingsResult {
+export const useBindings = (exchange: string): UseBindingsResult => {
   const refresh$ = useMemo(() => new BehaviorSubject<void>(undefined), []);
 
   const bindings$ = useMemo(

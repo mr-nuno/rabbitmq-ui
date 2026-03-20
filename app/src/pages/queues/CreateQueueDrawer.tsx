@@ -11,7 +11,7 @@ import {
   Divider,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { createQueue$ } from '@/services';
+import { createQueue$ } from '@services';
 import { toast } from 'sonner';
 
 interface CreateQueueDrawerProps {
@@ -20,14 +20,14 @@ interface CreateQueueDrawerProps {
   onCreated: () => void;
 }
 
-export function CreateQueueDrawer({ open, onClose, onCreated }: CreateQueueDrawerProps) {
+export const CreateQueueDrawer = ({ open, onClose, onCreated }: CreateQueueDrawerProps) => {
   const [name, setName] = useState('');
   const [durable, setDurable] = useState(true);
   const [autoDelete, setAutoDelete] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  function handleClose() {
+  const handleClose = () => {
     setName('');
     setDurable(true);
     setAutoDelete(false);
@@ -35,7 +35,7 @@ export function CreateQueueDrawer({ open, onClose, onCreated }: CreateQueueDrawe
     onClose();
   }
 
-  function handleSubmit() {
+  const handleSubmit = () => {
     if (!name.trim()) return;
     setSubmitting(true);
     setError(null);

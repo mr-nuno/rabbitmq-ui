@@ -11,9 +11,9 @@ import {
   Tooltip,
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { deleteQueue$ } from '@/services';
-import { ConfirmDialog, StatusChip } from '@/components/shared';
-import type { Queue } from '@/types';
+import { deleteQueue$ } from '@services';
+import { ConfirmDialog, StatusChip } from '@components/shared';
+import type { Queue } from '@types';
 import { toast } from 'sonner';
 
 interface QueueTableProps {
@@ -21,10 +21,10 @@ interface QueueTableProps {
   onRefresh: () => void;
 }
 
-export function QueueTable({ queues, onRefresh }: QueueTableProps) {
+export const QueueTable = ({ queues, onRefresh }: QueueTableProps) => {
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
 
-  function handleConfirmDelete() {
+  const handleConfirmDelete = () => {
     if (!deleteTarget) {
       return;
     }

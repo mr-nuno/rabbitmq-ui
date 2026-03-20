@@ -4,6 +4,6 @@ interface ErrorAlertProps {
   message: string;
 }
 
-export function ErrorAlert({ message }: ErrorAlertProps) {
+export const ErrorAlert = ({ message }: ErrorAlertProps) => {
   return <Alert severity="error">{message}</Alert>;
 }

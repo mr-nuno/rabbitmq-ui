@@ -9,7 +9,7 @@ import {
   FormControlLabel,
   TextField,
 } from '@mui/material';
-import { createQueue$ } from '@/services';
+import { createQueue$ } from '@services';
 
 interface CreateQueueDialogProps {
   open: boolean;
@@ -17,14 +17,14 @@ interface CreateQueueDialogProps {
   onCreated: () => void;
 }
 
-export function CreateQueueDialog({ open, onClose, onCreated }: CreateQueueDialogProps) {
+export const CreateQueueDialog = ({ open, onClose, onCreated }: CreateQueueDialogProps) => {
   const [name, setName] = useState('');
   const [durable, setDurable] = useState(true);
   const [autoDelete, setAutoDelete] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  function handleClose() {
+  const handleClose = () => {
     setName('');
     setDurable(true);
     setAutoDelete(false);
@@ -32,7 +32,7 @@ export function CreateQueueDialog({ open, onClose, onCreated }: CreateQueueDialo
     onClose();
   }
 
-  function handleSubmit() {
+  const handleSubmit = () => {
     if (!name.trim()) {
       return;
     }

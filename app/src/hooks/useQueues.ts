@@ -1,8 +1,8 @@
 import { useMemo, useCallback } from 'react';
 import { BehaviorSubject, switchMap } from 'rxjs';
-import { getQueues$ } from '@/services';
+import { getQueues$ } from '@services';
 import { useObservable } from './useObservable';
-import type { Queue } from '@/types';
+import type { Queue } from '@types';
 
 interface UseQueuesResult {
   queues: Queue[] | null;
@@ -11,7 +11,7 @@ interface UseQueuesResult {
   refresh: () => void;
 }
 
-export function useQueues(): UseQueuesResult {
+export const useQueues = (): UseQueuesResult => {
   const refresh$ = useMemo(() => new BehaviorSubject<void>(undefined), []);
 
   const queues$ = useMemo(
