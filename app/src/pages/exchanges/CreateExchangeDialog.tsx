@@ -10,7 +10,7 @@ import {
   MenuItem,
   TextField,
 } from '@mui/material';
-import { createExchange$ } from '@/services';
+import { createExchange$ } from '@services';
 
 const EXCHANGE_TYPES = ['direct', 'fanout', 'topic', 'headers'];
 

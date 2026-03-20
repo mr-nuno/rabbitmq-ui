@@ -13,10 +13,10 @@ import {
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import LinkIcon from '@mui/icons-material/Link';
-import { deleteExchange$ } from '@/services';
-import { ConfirmDialog } from '@/components/shared';
+import { deleteExchange$ } from '@services';
+import { ConfirmDialog } from '@components/shared';
 import { BindingsDrawer } from './BindingsDrawer';
-import type { Exchange } from '@/types';
+import type { Exchange } from '@types';
 import { toast } from 'sonner';
 
 interface ExchangeTableProps {

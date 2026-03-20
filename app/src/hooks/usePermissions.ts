@@ -1,8 +1,8 @@
 import { useMemo, useCallback } from 'react';
 import { BehaviorSubject, switchMap } from 'rxjs';
-import { getPermissions$ } from '@/services';
+import { getPermissions$ } from '@services';
 import { useObservable } from './useObservable';
-import type { Permission } from '@/types';
+import type { Permission } from '@types';
 
 interface UsePermissionsResult {
   permissions: Permission[] | null;

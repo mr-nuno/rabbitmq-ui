@@ -1,5 +1,5 @@
 import type { Observable } from 'rxjs';
-import type { Queue, CreateQueueRequest } from '@/types';
+import type { Queue, CreateQueueRequest } from '@types';
 import { get$, put$, delete$ } from './http';
 
 const vhost = encodeURIComponent('/');

@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Box, Button, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import RefreshIcon from '@mui/icons-material/Refresh';
-import { useUsers } from '@/hooks';
-import { LoadingOverlay, ErrorAlert } from '@/components/shared';
+import { useUsers } from '@hooks';
+import { LoadingOverlay, ErrorAlert } from '@components/shared';
 import { UserTable } from './UserTable';
 import { CreateUserDrawer } from './CreateUserDrawer';
 

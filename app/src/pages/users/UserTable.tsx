@@ -12,9 +12,9 @@ import {
   Tooltip,
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { deleteUser$ } from '@/services';
-import { ConfirmDialog } from '@/components/shared';
-import type { User } from '@/types';
+import { deleteUser$ } from '@services';
+import { ConfirmDialog } from '@components/shared';
+import type { User } from '@types';
 import { toast } from 'sonner';
 
 interface UserTableProps {

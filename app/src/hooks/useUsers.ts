@@ -1,8 +1,8 @@
 import { useMemo, useCallback } from 'react';
 import { BehaviorSubject, switchMap } from 'rxjs';
-import { getUsers$ } from '@/services';
+import { getUsers$ } from '@services';
 import { useObservable } from './useObservable';
-import type { User } from '@/types';
+import type { User } from '@types';
 
 interface UseUsersResult {
   users: User[] | null;

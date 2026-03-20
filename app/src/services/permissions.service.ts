@@ -1,5 +1,5 @@
 import type { Observable } from 'rxjs';
-import type { Permission, CreatePermissionRequest } from '@/types';
+import type { Permission, CreatePermissionRequest } from '@types';
 import { get$, put$, delete$ } from './http';
 
 export const getPermissions$ = (): Observable<Permission[]> =>

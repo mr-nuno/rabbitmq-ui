@@ -16,9 +16,9 @@ import {
   IconButton,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { createBinding$ } from '@/services';
-import { useBindings, useQueues } from '@/hooks';
-import { LoadingOverlay, ErrorAlert } from '@/components/shared';
+import { createBinding$ } from '@services';
+import { useBindings, useQueues } from '@hooks';
+import { LoadingOverlay, ErrorAlert } from '@components/shared';
 import { toast } from 'sonner';
 
 interface BindingsDrawerProps {

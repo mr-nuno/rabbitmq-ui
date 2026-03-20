@@ -1,5 +1,5 @@
 import type { Observable } from 'rxjs';
-import type { Binding, CreateBindingRequest } from '@/types';
+import type { Binding, CreateBindingRequest } from '@types';
 import { get$, post$ } from './http';
 
 const vhost = encodeURIComponent('/');

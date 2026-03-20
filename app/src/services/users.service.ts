@@ -1,5 +1,5 @@
 import type { Observable } from 'rxjs';
-import type { User, CreateUserRequest } from '@/types';
+import type { User, CreateUserRequest } from '@types';
 import { get$, put$, delete$ } from './http';
 
 export const getUsers$ = (): Observable<User[]> =>

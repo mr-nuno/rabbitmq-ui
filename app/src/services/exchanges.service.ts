@@ -1,5 +1,5 @@
 import type { Observable } from 'rxjs';
-import type { Exchange, CreateExchangeRequest } from '@/types';
+import type { Exchange, CreateExchangeRequest } from '@types';
 import { get$, put$, delete$ } from './http';
 
 const vhost = encodeURIComponent('/');

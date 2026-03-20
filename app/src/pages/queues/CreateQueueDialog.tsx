@@ -9,7 +9,7 @@ import {
   FormControlLabel,
   TextField,
 } from '@mui/material';
-import { createQueue$ } from '@/services';
+import { createQueue$ } from '@services';
 
 interface CreateQueueDialogProps {
   open: boolean;

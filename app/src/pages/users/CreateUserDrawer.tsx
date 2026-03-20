@@ -14,7 +14,7 @@ import {
   Typography,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { createUser$ } from '@/services';
+import { createUser$ } from '@services';
 import { toast } from 'sonner';
 
 interface CreateUserDrawerProps {

@@ -1,9 +1,9 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
-import { AppLayout } from '@/components/layout';
-import { QueuesPage } from '@/pages/queues';
-import { ExchangesPage } from '@/pages/exchanges';
-import { UsersPage } from '@/pages/users';
-import { PermissionsPage } from '@/pages/permissions';
+import { AppLayout } from '@components/layout';
+import { QueuesPage } from '@pages/queues';
+import { ExchangesPage } from '@pages/exchanges';
+import { UsersPage } from '@pages/users';
+import { PermissionsPage } from '@pages/permissions';
 
 export const router = createBrowserRouter([
   {

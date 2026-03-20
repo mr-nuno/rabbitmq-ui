@@ -17,9 +17,9 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { createBinding$ } from '@/services';
-import { useBindings, useQueues } from '@/hooks';
-import { LoadingOverlay, ErrorAlert } from '@/components/shared';
+import { createBinding$ } from '@services';
+import { useBindings, useQueues } from '@hooks';
+import { LoadingOverlay, ErrorAlert } from '@components/shared';
 
 interface BindingsDialogProps {
   open: boolean;

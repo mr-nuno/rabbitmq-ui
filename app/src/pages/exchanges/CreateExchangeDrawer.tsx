@@ -12,7 +12,7 @@ import {
   Divider,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { createExchange$ } from '@/services';
+import { createExchange$ } from '@services';
 import { toast } from 'sonner';
 
 const EXCHANGE_TYPES = ['direct', 'fanout', 'topic', 'headers'];

@@ -11,9 +11,9 @@ import {
   Tooltip,
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { deletePermission$ } from '@/services';
-import { ConfirmDialog } from '@/components/shared';
-import type { Permission } from '@/types';
+import { deletePermission$ } from '@services';
+import { ConfirmDialog } from '@components/shared';
+import type { Permission } from '@types';
 import { toast } from 'sonner';
 
 interface PermissionTableProps {

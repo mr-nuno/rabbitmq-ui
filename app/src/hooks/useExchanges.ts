@@ -1,8 +1,8 @@
 import { useMemo, useCallback } from 'react';
 import { BehaviorSubject, switchMap } from 'rxjs';
-import { getExchanges$ } from '@/services';
+import { getExchanges$ } from '@services';
 import { useObservable } from './useObservable';
-import type { Exchange } from '@/types';
+import type { Exchange } from '@types';
 
 interface UseExchangesResult {
   exchanges: Exchange[] | null;

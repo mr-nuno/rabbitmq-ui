@@ -1,8 +1,8 @@
 import { useMemo, useCallback } from 'react';
 import { BehaviorSubject, switchMap } from 'rxjs';
-import { getQueues$ } from '@/services';
+import { getQueues$ } from '@services';
 import { useObservable } from './useObservable';
-import type { Queue } from '@/types';
+import type { Queue } from '@types';
 
 interface UseQueuesResult {
   queues: Queue[] | null;

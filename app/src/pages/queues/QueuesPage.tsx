@@ -2,8 +2,8 @@ import { useState, useMemo } from 'react';
 import { Box, Button, FormControlLabel, Switch, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import RefreshIcon from '@mui/icons-material/Refresh';
-import { useQueues } from '@/hooks';
-import { LoadingOverlay, ErrorAlert } from '@/components/shared';
+import { useQueues } from '@hooks';
+import { LoadingOverlay, ErrorAlert } from '@components/shared';
 import { QueueTable } from './QueueTable';
 import { CreateQueueDrawer } from './CreateQueueDrawer';
 

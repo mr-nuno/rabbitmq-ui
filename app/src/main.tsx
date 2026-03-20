@@ -3,8 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { ThemeProvider, CssBaseline } from '@mui/material';
 import { RouterProvider } from 'react-router-dom';
 import { Toaster } from 'sonner';
-import { theme } from '@/theme';
-import { router } from '@/router';
+import { theme } from '@theme';
+import { router } from '@router';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

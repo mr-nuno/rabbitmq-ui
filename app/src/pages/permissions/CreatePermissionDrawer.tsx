@@ -14,8 +14,8 @@ import {
   Typography,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { createPermission$ } from '@/services';
-import { useUsers } from '@/hooks';
+import { createPermission$ } from '@services';
+import { useUsers } from '@hooks';
 import { toast } from 'sonner';
 
 interface CreatePermissionDrawerProps {

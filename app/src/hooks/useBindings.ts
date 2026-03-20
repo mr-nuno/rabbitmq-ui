@@ -1,8 +1,8 @@
 import { useMemo, useCallback } from 'react';
 import { BehaviorSubject, switchMap } from 'rxjs';
-import { getBindingsForExchange$ } from '@/services';
+import { getBindingsForExchange$ } from '@services';
 import { useObservable } from './useObservable';
-import type { Binding } from '@/types';
+import type { Binding } from '@types';
 
 interface UseBindingsResult {
   bindings: Binding[] | null;

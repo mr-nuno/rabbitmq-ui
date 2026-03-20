@@ -11,9 +11,9 @@ import {
   Tooltip,
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { deleteQueue$ } from '@/services';
-import { ConfirmDialog, StatusChip } from '@/components/shared';
-import type { Queue } from '@/types';
+import { deleteQueue$ } from '@services';
+import { ConfirmDialog, StatusChip } from '@components/shared';
+import type { Queue } from '@types';
 import { toast } from 'sonner';
 
 interface QueueTableProps {

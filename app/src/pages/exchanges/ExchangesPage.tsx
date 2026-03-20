@@ -2,8 +2,8 @@ import { useState, useMemo } from 'react';
 import { Box, Button, FormControlLabel, Switch, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import RefreshIcon from '@mui/icons-material/Refresh';
-import { useExchanges } from '@/hooks';
-import { LoadingOverlay, ErrorAlert } from '@/components/shared';
+import { useExchanges } from '@hooks';
+import { LoadingOverlay, ErrorAlert } from '@components/shared';
 import { ExchangeTable } from './ExchangeTable';
 import { CreateExchangeDrawer } from './CreateExchangeDrawer';
 

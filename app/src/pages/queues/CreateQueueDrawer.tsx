@@ -11,7 +11,7 @@ import {
   Divider,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { createQueue$ } from '@/services';
+import { createQueue$ } from '@services';
 import { toast } from 'sonner';
 
 interface CreateQueueDrawerProps {
