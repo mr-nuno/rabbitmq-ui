@@ -1,0 +1,9 @@
+services:
+  rabbitmq-ui:
+    build:
+      context: ./app
+      args:
+        VITE_RABBITMQ_USER: ${VITE_RABBITMQ_USER:-guest}
+        VITE_RABBITMQ_PASS: ${VITE_RABBITMQ_PASS:-guest}
+    ports:
+      - "3000:80"
