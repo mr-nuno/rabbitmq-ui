@@ -18,12 +18,14 @@ export const PermissionsPage = () => {
           <Typography
             variant="h4"
             fontWeight={800}
-            sx={{
+            sx={(theme) => ({
               mb: 0.5,
-              background: 'linear-gradient(to right, #ffffff, #a1a1aa)',
+              background: theme.palette.mode === 'dark'
+                ? 'linear-gradient(to right, #ffffff, #a1a1aa)'
+                : 'linear-gradient(to right, #111827, #6B7280)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
-            }}
+            })}
           >
             Permissions
           </Typography>
