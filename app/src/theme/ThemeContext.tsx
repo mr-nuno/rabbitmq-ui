@@ -4,40 +4,56 @@ import { ThemeProvider } from '@mui/material';
 import type { PaletteMode } from '@mui/material';
 import { getTheme } from './theme';
 
+export type ThemeSetting = 'light' | 'dark' | 'system';
+
 interface ThemeContextType {
   mode: PaletteMode;
-  toggleTheme: () => void;
+  themeSetting: ThemeSetting;
+  setThemeSetting: (setting: ThemeSetting) => void;
 }
 
 export const ThemeContext = createContext<ThemeContextType>({
   mode: 'dark',
-  toggleTheme: () => {},
+  themeSetting: 'system',
+  setThemeSetting: () => {},
 });
 
 export const useThemeContext = () => useContext(ThemeContext);
 
 export function AppThemeProvider({ children }: { children: ReactNode }) {
-  const [mode, setMode] = useState<PaletteMode>('dark');
+  const [themeSetting, _setThemeSetting] = useState<ThemeSetting>('system');
+  const [systemMode, setSystemMode] = useState<PaletteMode>('dark');
 
   useEffect(() => {
-    const saved = localStorage.getItem('app-theme') as PaletteMode;
-    if (saved === 'light' || saved === 'dark') {
-      setMode(saved);
+    const saved = localStorage.getItem('app-theme-setting') as ThemeSetting;
+    if (saved === 'light' || saved === 'dark' || saved === 'system') {
+      _setThemeSetting(saved);
+    }
+    
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    setSystemMode(mediaQuery.matches ? 'dark' : 'light');
+    
+    const handler = (e: MediaQueryListEvent) => setSystemMode(e.matches ? 'dark' : 'light');
+    
+    if (mediaQuery.addEventListener) {
+      mediaQuery.addEventListener('change', handler);
+      return () => mediaQuery.removeEventListener('change', handler);
+    } else {
+      mediaQuery.addListener(handler);
+      return () => mediaQuery.removeListener(handler);
     }
   }, []);
 
-  const toggleTheme = () => {
-    setMode((prev) => {
-      const next = prev === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('app-theme', next);
-      return next;
-    });
+  const setThemeSetting = (setting: ThemeSetting) => {
+    _setThemeSetting(setting);
+    localStorage.setItem('app-theme-setting', setting);
   };
 
+  const mode = themeSetting === 'system' ? systemMode : themeSetting;
   const theme = useMemo(() => getTheme(mode), [mode]);
 
   return (
-    <ThemeContext.Provider value={{ mode, toggleTheme }}>
+    <ThemeContext.Provider value={{ mode, themeSetting, setThemeSetting }}>
       <ThemeProvider theme={theme}>
         {children}
       </ThemeProvider>
