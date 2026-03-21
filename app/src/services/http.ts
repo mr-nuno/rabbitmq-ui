@@ -2,12 +2,7 @@ import { ajax } from 'rxjs/ajax';
 import { map } from 'rxjs/operators';
 import type { Observable } from 'rxjs';
 
-const user = import.meta.env.VITE_RABBITMQ_USER as string;
-const pass = import.meta.env.VITE_RABBITMQ_PASS as string;
-const token = btoa(`${user}:${pass}`);
-
 const headers = {
-  Authorization: `Basic ${token}`,
   'Content-Type': 'application/json',
 };
 

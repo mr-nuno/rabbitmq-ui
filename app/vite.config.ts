@@ -6,6 +6,9 @@ import path from 'node:path'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const rabbitmqUrl = env.RABBITMQ_URL ?? 'http://localhost:15672'
+  const rabbitmqAuth = Buffer.from(
+    `${env.RABBITMQ_USER ?? 'guest'}:${env.RABBITMQ_PASS ?? 'guest'}`
+  ).toString('base64')
 
   return {
     plugins: [react()],
@@ -27,6 +30,11 @@ export default defineConfig(({ mode }) => {
           target: rabbitmqUrl,
           changeOrigin: true,
           secure: false,
+          configure: (proxy) => {
+            proxy.on('proxyReq', (proxyReq) => {
+              proxyReq.setHeader('Authorization', `Basic ${rabbitmqAuth}`)
+            })
+          },
         },
       },
     },
