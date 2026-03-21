@@ -5,5 +5,7 @@ services:
       args:
         VITE_RABBITMQ_USER: ${VITE_RABBITMQ_USER:-guest}
         VITE_RABBITMQ_PASS: ${VITE_RABBITMQ_PASS:-guest}
+    environment:
+      RABBITMQ_URL: ${RABBITMQ_URL:-http://localhost:15672}
     ports:
       - "3000:80"
