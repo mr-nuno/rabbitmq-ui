@@ -6,9 +6,10 @@ server {
     index index.html;
 
     location /api/ {
-        proxy_pass ${RABBITMQ_URL}$request_uri;
+        proxy_pass ${RABBITMQ_URL};
         proxy_ssl_verify off;
-        proxy_set_header Authorization $http_authorization;
+        proxy_set_header Host ${RABBITMQ_HOST};
+        proxy_set_header Authorization "Basic ${RABBITMQ_AUTH}";
     }
 
     location / {
