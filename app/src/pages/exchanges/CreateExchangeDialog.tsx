@@ -21,31 +21,29 @@ interface CreateExchangeDialogProps {
 }
 
 export const CreateExchangeDialog = ({ open, onClose, onCreated }: CreateExchangeDialogProps) => {
-  const [name, setName] = useState('');
-  const [type, setType] = useState('direct');
-  const [durable, setDurable] = useState(true);
-  const [autoDelete, setAutoDelete] = useState(false);
-  const [internal, setInternal] = useState(false);
+  const initialForm = { name: '', type: 'direct', durable: true, autoDelete: false, internal: false };
+  const [form, setForm] = useState(initialForm);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const setField = <K extends keyof typeof initialForm>(field: K, value: typeof initialForm[K]) => {
+    setForm(prev => ({ ...prev, [field]: value }));
+  };
+
   const handleClose = () => {
-    setName('');
-    setType('direct');
-    setDurable(true);
-    setAutoDelete(false);
-    setInternal(false);
+    setForm(initialForm);
     setError(null);
     onClose();
   }
 
   const handleSubmit = () => {
-    if (!name.trim()) {
+    if (!form.name.trim())
+    {
       return;
     }
     setSubmitting(true);
     setError(null);
-    createExchange$(name.trim(), { type, durable, auto_delete: autoDelete, internal, arguments: {} }).subscribe({
+    createExchange$(form.name.trim(), { type: form.type, durable: form.durable, auto_delete: form.autoDelete, internal: form.internal, arguments: {} }).subscribe({
       next: () => {
         setSubmitting(false);
         handleClose();
@@ -65,8 +63,8 @@ export const CreateExchangeDialog = ({ open, onClose, onCreated }: CreateExchang
       <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: 2 }}>
         <TextField
           label="Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
+          value={form.name}
+          onChange={(e) => setField('name', e.target.value)}
           fullWidth
           autoFocus
           error={!!error}
@@ -74,8 +72,8 @@ export const CreateExchangeDialog = ({ open, onClose, onCreated }: CreateExchang
         />
         <TextField
           label="Type"
-          value={type}
-          onChange={(e) => setType(e.target.value)}
+          value={form.type}
+          onChange={(e) => setField('type', e.target.value)}
           select
           fullWidth
         >
@@ -84,21 +82,21 @@ export const CreateExchangeDialog = ({ open, onClose, onCreated }: CreateExchang
           ))}
         </TextField>
         <FormControlLabel
-          control={<Checkbox checked={durable} onChange={(e) => setDurable(e.target.checked)} />}
+          control={<Checkbox checked={form.durable} onChange={(e) => setField('durable', e.target.checked)} />}
           label="Durable"
         />
         <FormControlLabel
-          control={<Checkbox checked={autoDelete} onChange={(e) => setAutoDelete(e.target.checked)} />}
+          control={<Checkbox checked={form.autoDelete} onChange={(e) => setField('autoDelete', e.target.checked)} />}
           label="Auto-delete"
         />
         <FormControlLabel
-          control={<Checkbox checked={internal} onChange={(e) => setInternal(e.target.checked)} />}
+          control={<Checkbox checked={form.internal} onChange={(e) => setField('internal', e.target.checked)} />}
           label="Internal"
         />
       </DialogContent>
       <DialogActions>
         <Button onClick={handleClose} disabled={submitting}>Cancel</Button>
-        <Button variant="contained" onClick={handleSubmit} disabled={submitting || !name.trim()}>
+        <Button variant="contained" onClick={handleSubmit} disabled={submitting || !form.name.trim()}>
           Create
         </Button>
       </DialogActions>

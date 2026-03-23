@@ -26,35 +26,34 @@ interface CreateUserDrawerProps {
 const TAG_OPTIONS = ['administrator', 'monitoring', 'policymaker', 'management', 'impersonator'];
 
 export const CreateUserDrawer = ({ open, onClose, onCreated }: CreateUserDrawerProps) => {
-  const [name, setName] = useState('');
-  const [password, setPassword] = useState('');
-  const [repeatPassword, setRepeatPassword] = useState('');
-  const [tags, setTags] = useState<string[]>([]);
+  const initialForm = { name: '', password: '', repeatPassword: '', tags: [] as string[] };
+  const [form, setForm] = useState(initialForm);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const passwordsMatch = !repeatPassword || password === repeatPassword;
+  const setField = <K extends keyof typeof initialForm>(field: K, value: typeof initialForm[K]) => {
+    setForm(prev => ({ ...prev, [field]: value }));
+  };
+
+  const passwordsMatch = !form.repeatPassword || form.password === form.repeatPassword;
 
   const handleClose = () => {
-    setName('');
-    setPassword('');
-    setRepeatPassword('');
-    setTags([]);
+    setForm(initialForm);
     setError(null);
     onClose();
   }
 
   const handleSubmit = () => {
-    if (!name.trim() || !password || password !== repeatPassword)
+    if (!form.name.trim() || !form.password || form.password !== form.repeatPassword)
     {
       return;
     }
     setSubmitting(true);
     setError(null);
-    createUser$(name.trim(), { password, tags: tags.join(' ') }).subscribe({
+    createUser$(form.name.trim(), { password: form.password, tags: form.tags.join(' ') }).subscribe({
       next: () => {
         setSubmitting(false);
-        toast.success(`User "${name.trim()}" created successfully`);
+        toast.success(`User "${form.name.trim()}" created successfully`);
         handleClose();
         onCreated();
       },
@@ -82,8 +81,8 @@ export const CreateUserDrawer = ({ open, onClose, onCreated }: CreateUserDrawerP
         <Box sx={{ p: 3, display: 'flex', flexDirection: 'column', gap: 3, flexGrow: 1, overflowY: 'auto' }}>
           <TextField
             label="Username"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            value={form.name}
+            onChange={(e) => setField('name', e.target.value)}
             fullWidth
             autoFocus
             error={!!error}
@@ -92,16 +91,16 @@ export const CreateUserDrawer = ({ open, onClose, onCreated }: CreateUserDrawerP
           <TextField
             label="Password"
             type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            value={form.password}
+            onChange={(e) => setField('password', e.target.value)}
             fullWidth
             helperText=" "
           />
           <TextField
             label="Repeat Password"
             type="password"
-            value={repeatPassword}
-            onChange={(e) => setRepeatPassword(e.target.value)}
+            value={form.repeatPassword}
+            onChange={(e) => setField('repeatPassword', e.target.value)}
             fullWidth
             error={!passwordsMatch}
             helperText={!passwordsMatch ? 'Passwords do not match' : ' '}
@@ -110,8 +109,8 @@ export const CreateUserDrawer = ({ open, onClose, onCreated }: CreateUserDrawerP
             <InputLabel>Tags</InputLabel>
             <Select
               multiple
-              value={tags}
-              onChange={(e) => setTags(typeof e.target.value === 'string' ? e.target.value.split(',') : e.target.value)}
+              value={form.tags}
+              onChange={(e) => setField('tags', typeof e.target.value === 'string' ? e.target.value.split(',') : e.target.value)}
               label="Tags"
               renderValue={(selected) => selected.join(', ')}
             >
@@ -125,7 +124,7 @@ export const CreateUserDrawer = ({ open, onClose, onCreated }: CreateUserDrawerP
         <Divider />
         <Box sx={{ p: 3, display: 'flex', gap: 2, justifyContent: 'flex-end', bgcolor: 'background.default' }}>
           <Button onClick={handleClose} disabled={submitting}>Cancel</Button>
-          <Button variant="contained" onClick={handleSubmit} disabled={submitting || !name.trim() || !password || password !== repeatPassword}>
+          <Button variant="contained" onClick={handleSubmit} disabled={submitting || !form.name.trim() || !form.password || form.password !== form.repeatPassword}>
             Create User
           </Button>
         </Box>

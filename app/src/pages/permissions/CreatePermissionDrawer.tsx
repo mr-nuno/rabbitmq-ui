@@ -26,35 +26,32 @@ interface CreatePermissionDrawerProps {
 
 export const CreatePermissionDrawer = ({ open, onClose, onCreated }: CreatePermissionDrawerProps) => {
   const { users } = useUsers();
-  const [user, setUser] = useState('');
-  const [vhost, setVhost] = useState('/');
-  const [configure, setConfigure] = useState('.*');
-  const [write, setWrite] = useState('.*');
-  const [read, setRead] = useState('.*');
+  const initialForm = { user: '', vhost: '/', configure: '.*', write: '.*', read: '.*' };
+  const [form, setForm] = useState(initialForm);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const setField = <K extends keyof typeof initialForm>(field: K, value: typeof initialForm[K]) => {
+    setForm(prev => ({ ...prev, [field]: value }));
+  };
+
   const handleClose = () => {
-    setUser('');
-    setVhost('/');
-    setConfigure('.*');
-    setWrite('.*');
-    setRead('.*');
+    setForm(initialForm);
     setError(null);
     onClose();
   }
 
   const handleSubmit = () => {
-    if (!user.trim() || !vhost.trim())
+    if (!form.user.trim() || !form.vhost.trim())
     {
       return;
     }
     setSubmitting(true);
     setError(null);
-    createPermission$(vhost.trim(), user, { configure, write, read }).subscribe({
+    createPermission$(form.vhost.trim(), form.user, { configure: form.configure, write: form.write, read: form.read }).subscribe({
       next: () => {
         setSubmitting(false);
-        toast.success(`Permissions set for "${user}" on "${vhost.trim()}"`);
+        toast.success(`Permissions set for "${form.user}" on "${form.vhost.trim()}"`);
         handleClose();
         onCreated();
       },
@@ -82,7 +79,7 @@ export const CreatePermissionDrawer = ({ open, onClose, onCreated }: CreatePermi
         <Box sx={{ p: 3, display: 'flex', flexDirection: 'column', gap: 3, flexGrow: 1, overflowY: 'auto' }}>
           <FormControl fullWidth error={!!error} autoFocus>
             <InputLabel>Username</InputLabel>
-            <Select value={user} onChange={(e) => setUser(e.target.value)} label="Username">
+            <Select value={form.user} onChange={(e) => setField('user', e.target.value)} label="Username">
               {(users ?? []).map((u) => (
                 <MenuItem key={u.name} value={u.name}>{u.name}</MenuItem>
               ))}
@@ -91,29 +88,29 @@ export const CreatePermissionDrawer = ({ open, onClose, onCreated }: CreatePermi
           </FormControl>
           <TextField
             label="Virtual Host"
-            value={vhost}
-            onChange={(e) => setVhost(e.target.value)}
+            value={form.vhost}
+            onChange={(e) => setField('vhost', e.target.value)}
             fullWidth
             helperText=" "
           />
           <TextField
             label="Configure"
-            value={configure}
-            onChange={(e) => setConfigure(e.target.value)}
+            value={form.configure}
+            onChange={(e) => setField('configure', e.target.value)}
             fullWidth
             helperText="Regex pattern for configure permissions"
           />
           <TextField
             label="Write"
-            value={write}
-            onChange={(e) => setWrite(e.target.value)}
+            value={form.write}
+            onChange={(e) => setField('write', e.target.value)}
             fullWidth
             helperText="Regex pattern for write permissions"
           />
           <TextField
             label="Read"
-            value={read}
-            onChange={(e) => setRead(e.target.value)}
+            value={form.read}
+            onChange={(e) => setField('read', e.target.value)}
             fullWidth
             helperText="Regex pattern for read permissions"
           />
@@ -121,7 +118,7 @@ export const CreatePermissionDrawer = ({ open, onClose, onCreated }: CreatePermi
         <Divider />
         <Box sx={{ p: 3, display: 'flex', gap: 2, justifyContent: 'flex-end', bgcolor: 'background.default' }}>
           <Button onClick={handleClose} disabled={submitting}>Cancel</Button>
-          <Button variant="contained" onClick={handleSubmit} disabled={submitting || !user || !vhost.trim()}>
+          <Button variant="contained" onClick={handleSubmit} disabled={submitting || !form.user || !form.vhost.trim()}>
             Set Permission
           </Button>
         </Box>

@@ -30,20 +30,24 @@ interface BindingsDrawerProps {
 export const BindingsDrawer = ({ open, exchange, onClose }: BindingsDrawerProps) => {
   const { bindings, loading, error, refresh } = useBindings(exchange);
   const { queues } = useQueues();
-  const [queue, setQueue] = useState('');
-  const [routingKey, setRoutingKey] = useState('');
+  const initialForm = { queue: '', routingKey: '' };
+  const [form, setForm] = useState(initialForm);
   const [submitting, setSubmitting] = useState(false);
 
+  const setField = <K extends keyof typeof initialForm>(field: K, value: typeof initialForm[K]) => {
+    setForm(prev => ({ ...prev, [field]: value }));
+  };
+
   const handleCreate = () => {
-    if (!queue.trim()) {
+    if (!form.queue.trim())
+    {
       return;
     }
     setSubmitting(true);
-    createBinding$(exchange, queue.trim(), { routing_key: routingKey, arguments: {} }).subscribe({
+    createBinding$(exchange, form.queue.trim(), { routing_key: form.routingKey, arguments: {} }).subscribe({
       next: () => {
-        toast.success(`Binding added successfully for ${queue.trim()}`);
-        setQueue('');
-        setRoutingKey('');
+        toast.success(`Binding added successfully for ${form.queue.trim()}`);
+        setForm(initialForm);
         setSubmitting(false);
         refresh();
       },
@@ -106,8 +110,8 @@ export const BindingsDrawer = ({ open, exchange, onClose }: BindingsDrawerProps)
           <Box display="flex" gap={2} alignItems="flex-start" flexWrap="wrap">
             <TextField
               label="Queue"
-              value={queue}
-              onChange={(e) => setQueue(e.target.value)}
+              value={form.queue}
+              onChange={(e) => setField('queue', e.target.value)}
               size="small"
               select
               sx={{ minWidth: 200, flex: 1 }}
@@ -118,15 +122,15 @@ export const BindingsDrawer = ({ open, exchange, onClose }: BindingsDrawerProps)
             </TextField>
             <TextField
               label="Routing Key"
-              value={routingKey}
-              onChange={(e) => setRoutingKey(e.target.value)}
+              value={form.routingKey}
+              onChange={(e) => setField('routingKey', e.target.value)}
               size="small"
               sx={{ flex: 1 }}
             />
             <Button
               variant="contained"
               onClick={handleCreate}
-              disabled={submitting || !queue.trim()}
+              disabled={submitting || !form.queue.trim()}
               sx={{ py: 1 }}
             >
               Bind
