@@ -21,28 +21,29 @@ interface CreateQueueDrawerProps {
 }
 
 export const CreateQueueDrawer = ({ open, onClose, onCreated }: CreateQueueDrawerProps) => {
-  const [name, setName] = useState('');
-  const [durable, setDurable] = useState(true);
-  const [autoDelete, setAutoDelete] = useState(false);
+  const initialForm = { name: '', durable: true, autoDelete: false };
+  const [form, setForm] = useState(initialForm);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const setField = <K extends keyof typeof initialForm>(field: K, value: typeof initialForm[K]) => {
+    setForm(prev => ({ ...prev, [field]: value }));
+  };
+
   const handleClose = () => {
-    setName('');
-    setDurable(true);
-    setAutoDelete(false);
+    setForm(initialForm);
     setError(null);
     onClose();
   }
 
   const handleSubmit = () => {
-    if (!name.trim()) return;
+    if (!form.name.trim()) return;
     setSubmitting(true);
     setError(null);
-    createQueue$(name.trim(), { durable, auto_delete: autoDelete, arguments: {} }).subscribe({
+    createQueue$(form.name.trim(), { durable: form.durable, auto_delete: form.autoDelete, arguments: {} }).subscribe({
       next: () => {
         setSubmitting(false);
-        toast.success(`Queue "${name.trim()}" created successfully`);
+        toast.success(`Queue "${form.name.trim()}" created successfully`);
         handleClose();
         onCreated();
       },
@@ -70,8 +71,8 @@ export const CreateQueueDrawer = ({ open, onClose, onCreated }: CreateQueueDrawe
         <Box sx={{ p: 3, display: 'flex', flexDirection: 'column', gap: 3, flexGrow: 1, overflowY: 'auto' }}>
           <TextField
             label="Name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            value={form.name}
+            onChange={(e) => setField('name', e.target.value)}
             fullWidth
             autoFocus
             error={!!error}
@@ -79,11 +80,11 @@ export const CreateQueueDrawer = ({ open, onClose, onCreated }: CreateQueueDrawe
           />
           <Box>
             <FormControlLabel
-              control={<Checkbox checked={durable} onChange={(e) => setDurable(e.target.checked)} />}
+              control={<Checkbox checked={form.durable} onChange={(e) => setField('durable', e.target.checked)} />}
               label="Durable"
             />
             <FormControlLabel
-              control={<Checkbox checked={autoDelete} onChange={(e) => setAutoDelete(e.target.checked)} />}
+              control={<Checkbox checked={form.autoDelete} onChange={(e) => setField('autoDelete', e.target.checked)} />}
               label="Auto-delete"
             />
           </Box>
@@ -91,7 +92,7 @@ export const CreateQueueDrawer = ({ open, onClose, onCreated }: CreateQueueDrawe
         <Divider />
         <Box sx={{ p: 3, display: 'flex', gap: 2, justifyContent: 'flex-end', bgcolor: 'background.default' }}>
           <Button onClick={handleClose} disabled={submitting}>Cancel</Button>
-          <Button variant="contained" onClick={handleSubmit} disabled={submitting || !name.trim()}>
+          <Button variant="contained" onClick={handleSubmit} disabled={submitting || !form.name.trim()}>
             Create Queue
           </Button>
         </Box>
