@@ -18,8 +18,6 @@ RUN chmod +x /docker-entrypoint-custom.sh
 
 ENV RABBITMQ_URL=http://localhost:15672
 ENV RABBITMQ_HOST=localhost
-ENV RABBITMQ_USER=guest
-ENV RABBITMQ_PASS=guest
 
 EXPOSE 80
 

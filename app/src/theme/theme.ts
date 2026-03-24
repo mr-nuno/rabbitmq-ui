@@ -62,8 +62,10 @@ export const getTheme = (mode: PaletteMode) => createTheme({
         containedPrimary: {
           background: 'linear-gradient(135deg, #FF8533 0%, #FF6600 100%)',
           color: '#ffffff',
+          boxShadow: '0 8px 20px rgba(255, 102, 0, 0.3)',
           '&:hover': {
             background: 'linear-gradient(135deg, #FF6600 0%, #CC5200 100%)',
+            boxShadow: '0 12px 28px rgba(255, 102, 0, 0.5)',
           },
         },
       },
@@ -75,6 +77,11 @@ export const getTheme = (mode: PaletteMode) => createTheme({
           boxShadow: mode === 'dark' ? '0 4px 20px rgba(0, 0, 0, 0.2)' : '0 4px 20px rgba(0, 0, 0, 0.05)',
           border: `1px solid ${mode === 'dark' ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)'}`,
           borderRadius: 16,
+          transition: 'all 0.3s ease-in-out',
+          '&:hover': {
+            transform: 'translateY(-4px)',
+            boxShadow: mode === 'dark' ? '0 12px 30px rgba(0, 0, 0, 0.4)' : '0 12px 30px rgba(0, 0, 0, 0.1)',
+          },
         },
       },
     },
@@ -86,11 +93,23 @@ export const getTheme = (mode: PaletteMode) => createTheme({
     MuiAppBar: {
       styleOverrides: {
         root: {
-          backgroundColor: mode === 'dark' ? 'rgba(17, 24, 39, 0.8)' : 'rgba(255, 255, 255, 0.8)',
-          backdropFilter: 'blur(12px)',
+          backgroundColor: mode === 'dark' ? 'rgba(17, 24, 39, 0.6)' : 'rgba(255, 255, 255, 0.6)',
+          backdropFilter: 'blur(20px)',
           borderBottom: `1px solid ${mode === 'dark' ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)'}`,
           boxShadow: 'none',
           backgroundImage: 'none',
+        },
+      },
+    },
+    MuiTableRow: {
+      styleOverrides: {
+        root: {
+          transition: 'all 0.2s ease-in-out',
+          '&:hover': {
+            backgroundColor: mode === 'dark' ? 'rgba(255, 255, 255, 0.03)' : 'rgba(0, 0, 0, 0.02)',
+            transform: 'scale(1.002)',
+            boxShadow: 'inset 4px 0 0 0 #FF6600',
+          },
         },
       },
     },
@@ -115,7 +134,8 @@ export const getTheme = (mode: PaletteMode) => createTheme({
     MuiDrawer: {
       styleOverrides: {
         paper: {
-          backgroundColor: mode === 'dark' ? '#0B0F19' : '#F8FAFC',
+          backgroundColor: mode === 'dark' ? 'rgba(11, 15, 25, 0.6)' : 'rgba(248, 250, 252, 0.6)',
+          backdropFilter: 'blur(20px)',
           borderRight: `1px solid ${mode === 'dark' ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)'}`,
         },
       },
@@ -131,6 +151,26 @@ export const getTheme = (mode: PaletteMode) => createTheme({
             color: '#FF6600',
             '& .MuiListItemIcon-root': { color: '#FF6600' },
             '&:hover': { backgroundColor: 'rgba(255, 102, 0, 0.15)' },
+          },
+        },
+      },
+    },
+    MuiCssBaseline: {
+      styleOverrides: {
+        body: {
+          '&::-webkit-scrollbar': {
+            width: '8px',
+            height: '8px',
+          },
+          '&::-webkit-scrollbar-track': {
+            background: 'transparent',
+          },
+          '&::-webkit-scrollbar-thumb': {
+            backgroundColor: mode === 'dark' ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.2)',
+            borderRadius: '4px',
+          },
+          '&::-webkit-scrollbar-thumb:hover': {
+            backgroundColor: mode === 'dark' ? 'rgba(255, 255, 255, 0.3)' : 'rgba(0, 0, 0, 0.3)',
           },
         },
       },

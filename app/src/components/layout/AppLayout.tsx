@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { Box, Drawer, List, Toolbar, Typography, Tooltip, Menu, MenuItem, ListItemText, Button } from '@mui/material';
 import ComputerRoundedIcon from '@mui/icons-material/ComputerRounded';
 import CheckIcon from '@mui/icons-material/Check';
-import { Outlet } from 'react-router-dom';
+import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded';
+import HomeRoundedIcon from '@mui/icons-material/HomeRounded';
+import { Outlet, useNavigate } from 'react-router-dom';
 import LayersIcon from '@mui/icons-material/Layers';
 import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
 import PeopleIcon from '@mui/icons-material/People';
@@ -12,12 +14,20 @@ import WbSunnyRoundedIcon from '@mui/icons-material/WbSunnyRounded';
 import NightsStayRoundedIcon from '@mui/icons-material/NightsStayRounded';
 import { NavItem } from './NavItem';
 import { useThemeContext } from '@theme';
+import { useAuthContext } from '@auth';
 
 const DRAWER_WIDTH = 220;
 
 export const AppLayout = () => {
   const { themeSetting, setThemeSetting } = useThemeContext();
+  const { logout, credentials } = useAuthContext();
+  const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+
+  const handleLogout = () => {
+    logout();
+    void navigate('/login', { replace: true });
+  };
 
   const handleOpenMenu = (event: React.MouseEvent<HTMLElement>) => setAnchorEl(event.currentTarget);
   const handleCloseMenu = () => setAnchorEl(null);
@@ -73,6 +83,7 @@ export const AppLayout = () => {
           </Box>
         </Toolbar>
         <List>
+          <NavItem to="/" label="Dashboard" icon={<HomeRoundedIcon />} />
           <NavItem to="/queues" label="Queues" icon={<LayersIcon />} />
           <NavItem to="/exchanges" label="Exchanges" icon={<SwapHorizIcon />} />
           <NavItem to="/users" label="Users" icon={<PeopleIcon />} />
@@ -81,6 +92,28 @@ export const AppLayout = () => {
       </Drawer>
       <Box component="main" sx={{ flexGrow: 1, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         <Box sx={{ display: 'flex', justifyContent: 'flex-end', px: 3, pt: 3, pb: 0 }}>
+          <Tooltip title={`Signed in as ${credentials?.username}`} placement="left">
+            <Button
+              onClick={handleLogout}
+              startIcon={<LogoutRoundedIcon />}
+              sx={{
+                height: 40,
+                px: 2,
+                borderRadius: '20px',
+                bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.05)' : '#ffffff',
+                color: 'text.primary',
+                boxShadow: (theme) => theme.palette.mode === 'dark' ? '0 4px 12px rgba(0,0,0,0.2)' : '0 2px 8px rgba(0,0,0,0.08)',
+                border: (theme) => `1px solid ${theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'}`,
+                backdropFilter: 'blur(8px)',
+                textTransform: 'none',
+                fontWeight: 600,
+                mr: 1,
+                '&:hover': { bgcolor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.02)' },
+              }}
+            >
+              {credentials?.username}
+            </Button>
+          </Tooltip>
           <Tooltip title="Theme settings" placement="left">
             <Button 
               onClick={handleOpenMenu} 

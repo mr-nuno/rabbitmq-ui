@@ -9,7 +9,6 @@ server {
         proxy_pass ${RABBITMQ_URL};
         proxy_ssl_verify off;
         proxy_set_header Host ${RABBITMQ_HOST};
-        proxy_set_header Authorization "Basic ${RABBITMQ_AUTH}";
     }
 
     location / {
