@@ -3,7 +3,7 @@ import { Box, Button, FormControlLabel, Switch, Typography } from '@mui/material
 import AddIcon from '@mui/icons-material/Add';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import { useExchanges } from '@hooks';
-import { LoadingOverlay, ErrorAlert } from '@components/shared';
+import { LoadingOverlay, ErrorAlert, AnimatedPage } from '@components/shared';
 import { ExchangeTable } from './ExchangeTable';
 import { CreateExchangeDrawer } from './CreateExchangeDrawer';
 
@@ -19,6 +19,7 @@ export const ExchangesPage = () => {
   }, [exchanges, showBuiltIn]);
 
   return (
+    <AnimatedPage>
     <Box>
       <Box display="flex" alignItems="center" justifyContent="space-between" mb={4}>
         <Box>
@@ -64,5 +65,6 @@ export const ExchangesPage = () => {
         onCreated={() => refresh()}
       />
     </Box>
+    </AnimatedPage>
   );
 }

@@ -22,7 +22,9 @@
       "@theme": ["src/theme"],
       "@theme/*": ["src/theme/*"],
       "@router": ["src/router"],
-      "@router/*": ["src/router/*"]
+      "@router/*": ["src/router/*"],
+      "@auth": ["src/auth"],
+      "@auth/*": ["src/auth/*"]
     },
 
     /* Bundler mode */

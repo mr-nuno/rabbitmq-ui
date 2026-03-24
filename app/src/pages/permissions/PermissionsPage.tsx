@@ -3,7 +3,7 @@ import { Box, Button, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import { usePermissions } from '@hooks';
-import { LoadingOverlay, ErrorAlert } from '@components/shared';
+import { LoadingOverlay, ErrorAlert, AnimatedPage } from '@components/shared';
 import { PermissionTable } from './PermissionTable';
 import { CreatePermissionDrawer } from './CreatePermissionDrawer';
 
@@ -12,6 +12,7 @@ export const PermissionsPage = () => {
   const [createOpen, setCreateOpen] = useState(false);
 
   return (
+    <AnimatedPage>
     <Box>
       <Box display="flex" alignItems="center" justifyContent="space-between" mb={4}>
         <Box>
@@ -53,5 +54,6 @@ export const PermissionsPage = () => {
         onCreated={() => refresh()}
       />
     </Box>
+    </AnimatedPage>
   );
 }
